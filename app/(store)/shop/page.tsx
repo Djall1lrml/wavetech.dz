@@ -3,7 +3,7 @@ import ProductCard, { type CardProduct } from "@/components/ProductCard";
 import { createClient } from "@/lib/supabase-server";
 import { getLang } from "@/lib/lang-server";
 import { dict } from "@/lib/i18n";
-
+import MobileFilters from "@/components/MobileFilters";
 type SP = { q?: string; category?: string; min?: string; max?: string; avail?: string; condition?: string; brand?: string; discount?: string; sort?: string };
 
 export default async function Shop({ searchParams }: { searchParams: SP }) {
@@ -52,7 +52,7 @@ export default async function Shop({ searchParams }: { searchParams: SP }) {
 
   return (
     <div className="shop">
-      <aside className="side">
+      <aside className="side"><MobileFilters>
         <details open>
           <summary>{t.categories}</summary>
           <nav className="cats">
@@ -108,7 +108,7 @@ export default async function Shop({ searchParams }: { searchParams: SP }) {
           </label>
           <button className="btn block">{t.apply}</button>
         </form>
-      </aside>
+      </MobileFilters></aside>
 
       <section>
         <h1>{cat ? (lang === "ar" ? cat.name_ar : cat.name_en) : t.allProducts}</h1>
