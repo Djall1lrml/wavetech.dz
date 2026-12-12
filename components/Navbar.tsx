@@ -31,6 +31,9 @@ export default function Navbar({ lang, theme }: { lang: Lang; theme: "light" | "
     };
   }, []);
 
+  // Close the drawer when the page changes.
+  useEffect(() => setOpen(false), [path]);
+
   function setPref(name: string, value: string) {
     document.cookie = `${name}=${value}; path=/; max-age=31536000; samesite=lax`;
     location.reload();
@@ -38,28 +41,40 @@ export default function Navbar({ lang, theme }: { lang: Lang; theme: "light" | "
 
   return (
     <header className="nav">
-     <Link href="/" className="brand">
-  <Logo height={38} />
-  <span className="brand-text">
-    <span className="brand-wave">Wave</span><span className="brand-tech">Tech</span>
-  </span>
-</Link>
-      <button className="burger" aria-label="Menu" onClick={() => setOpen(!open)}>☰</button>
+      <Link href="/" className="brand">
+        <Logo height={38} />
+        <span className="brand-text">
+          <span className="brand-wave">Wave</span><span className="brand-tech">Tech</span>
+        </span>
+      </Link>
+
+      <button
+        className="burger"
+        aria-label={open ? "Close menu" : "Open menu"}
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
+        {open ? "✕" : "☰"}
+      </button>
+
+      {open && <div className="nav-backdrop" onClick={() => setOpen(false)} />}
+
       <nav className={open ? "open" : ""}>
         {links.map((l) => (
           <Link
             key={l.key}
             href={l.href}
             className={path === l.href.split("?")[0].split("#")[0] ? "active" : ""}
-            onClick={() => setOpen(false)}
           >
             {t[l.key]}
           </Link>
         ))}
       </nav>
+
       <form action="/shop" className="search">
         <input name="q" placeholder={t.search} aria-label={t.search} />
       </form>
+
       <div className="tools">
         <button onClick={() => setPref("wt-lang", lang === "ar" ? "en" : "ar")}>
           {lang === "ar" ? "EN" : "AR"}
