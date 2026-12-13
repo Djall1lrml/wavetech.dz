@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
 import { dict, type Lang } from "@/lib/i18n";
@@ -17,6 +17,8 @@ const links = [
 export default function Navbar({ lang, theme }: { lang: Lang; theme: "light" | "dark" }) {
   const t = dict[lang];
   const path = usePathname();
+  const sp = useSearchParams();
+  const currentCategory = sp.get("category");
   const [open, setOpen] = useState(false);
   const [count, setCount] = useState(0);
 
@@ -32,7 +34,14 @@ export default function Navbar({ lang, theme }: { lang: Lang; theme: "light" | "
   }, []);
 
   // Close the drawer when the page changes.
-  useEffect(() => setOpen(false), [path]);
+  useEffect(() => setOpen(false), [path, currentCategory]);
+
+  function isActive(href: string) {
+    const u = new URL(href, "http://localhost");
+    if (u.hash) return false;
+    const wanted = u.searchParams.get("category");
+    return u.pathname === path && wanted === currentCategory;
+  }
 
   function setPref(name: string, value: string) {
     document.cookie = `${name}=${value}; path=/; max-age=31536000; samesite=lax`;
@@ -61,11 +70,7 @@ export default function Navbar({ lang, theme }: { lang: Lang; theme: "light" | "
 
       <nav className={open ? "open" : ""}>
         {links.map((l) => (
-          <Link
-            key={l.key}
-            href={l.href}
-            className={path === l.href.split("?")[0].split("#")[0] ? "active" : ""}
-          >
+          <Link key={l.key} href={l.href} className={isActive(l.href) ? "active" : ""}>
             {t[l.key]}
           </Link>
         ))}

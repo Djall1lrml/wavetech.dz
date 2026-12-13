@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Logo from "@/components/Logo";
 import { createClient } from "@/lib/supabase-server";
 import { getLang, getTheme } from "@/lib/lang-server";
-
+import { Suspense } from "react";
 export default async function StoreLayout({ children }: { children: ReactNode }) {
   const lang = getLang();
   const theme = getTheme();
@@ -14,7 +14,9 @@ export default async function StoreLayout({ children }: { children: ReactNode })
 
   return (
     <>
-      <Navbar lang={lang} theme={theme} />
+      <Suspense fallback={null}>
+        <Navbar lang={lang} theme={theme} />
+      </Suspense>
       <main>{children}</main>
       <footer className="footer" id="contact">
         <div className="footer-inner">
