@@ -10,7 +10,7 @@ export default async function Orders({ searchParams }: { searchParams: SP }) {
   const supabase = createClient();
   let query = supabase
     .from("orders")
-    .select("id, order_number, customer_name, phone, total, status, created_at, wilaya_code, wilayas(name_en), order_items(product_name, quantity)")
+    .select("id, order_number, customer_name, phone, total, status, created_at, wilaya_code, notes, wilayas(name_en), order_items(product_name, quantity)")
     .order("created_at", { ascending: false })
     .limit(200);
 
@@ -50,7 +50,7 @@ export default async function Orders({ searchParams }: { searchParams: SP }) {
       <div className="table-wrap">
         <table>
           <thead>
-            <tr><th>#</th><th>Customer</th><th>Phone</th><th>Wilaya</th><th>Items</th><th>Total</th><th>Date</th><th>Status</th></tr>
+           <tr><th>#</th><th>Customer</th><th>Phone</th><th>Wilaya</th><th>Items</th><th>Note</th><th>Total</th><th>Date</th><th>Status</th></tr>
           </thead>
           <tbody>
             {(orders ?? []).map((o) => (
@@ -60,6 +60,7 @@ export default async function Orders({ searchParams }: { searchParams: SP }) {
                 <td>{o.phone}</td>
                 <td>{(o.wilayas as unknown as { name_en: string } | null)?.name_en}</td>
                 <td>{o.order_items.map((i) => `${i.quantity}× ${i.product_name}`).join(", ")}</td>
+                <td className="order-note">{o.notes || <span className="muted">—</span>}</td>
                 <td>{money(o.total)}</td>
                 <td>{new Date(o.created_at).toLocaleDateString()}</td>
                 <td>
