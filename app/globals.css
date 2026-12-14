@@ -385,4 +385,18 @@ html[dir="rtl"] .brand-text { font-family: Cairo, Inter, sans-serif; }
   max-width: 260px;
   font-size: 13px;
   line-height: 1.4;
+}.thumb-btn {
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+  transition: border-color .2s, transform .2s;
+}
+.thumb-btn:hover { transform: translateY(-2px); }
+.thumb-btn.on { border-color: var(--blue); }
+.thumb-btn img { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; display: block; }.alerts-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 14px; margin-bottom: 16px; border-radius: 12px;
+  background: #FFF4D6; color: #6b4a00; font-size: 14px;
 }

@@ -5,7 +5,7 @@ import ProductCard, { type CardProduct } from "@/components/ProductCard";
 import { createClient } from "@/lib/supabase-server";
 import { getLang } from "@/lib/lang-server";
 import { dict, money, pname } from "@/lib/i18n";
-
+import ProductGallery from "@/components/ProductGallery";
 export default async function ProductPage({ params }: { params: { slug: string } }) {
   const lang = getLang();
   const t = dict[lang];
@@ -37,12 +37,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
   return (
     <div className="section" style={{ padding: "28px 20px" }}>
       <div className="product">
-        <div className="gallery">
-          {images[0] ? <img className="main" src={images[0].url} alt={name} /> : <div className="main" />}
-          {images.length > 1 && (
-            <div className="thumbs">{images.map((i) => <img key={i.url} src={i.url} alt="" />)}</div>
-          )}
-        </div>
+       <ProductGallery images={images.map((i) => i.url)} alt={name} />
         <div>
           <h1>{name}</h1>
           {p.brand && <p className="muted">{p.brand} · {p.condition}</p>}

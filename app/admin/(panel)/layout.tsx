@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase-server";
 import AdminShell from "@/components/AdminShell";
 import { logout } from "../actions";
-
+import OrderAlerts from "@/components/OrderAlerts";
 const NAV = [
   { href: "/admin", label: "Dashboard", icon: "▦" },
   { href: "/admin/orders", label: "Orders", icon: "🧾" },
@@ -19,5 +19,10 @@ export default async function PanelLayout({ children }: { children: ReactNode })
   const { data: isAdmin } = await supabase.rpc("is_admin");
   if (!isAdmin) redirect("/admin/login");
 
-  return <AdminShell items={NAV} logout={logout}>{children}</AdminShell>;
+ return (
+  <AdminShell items={NAV} logout={logout}>
+    <OrderAlerts />
+    {children}
+  </AdminShell>
+);
 }
