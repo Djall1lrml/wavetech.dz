@@ -39,7 +39,15 @@ export default async function StoreLayout({ children }: { children: ReactNode })
             <p><Link href="/shop">Shop</Link></p>
           </div>
         </div>
-        <p className="center muted" style={{ marginTop: 24 }}>© WaveTech</p>
+       <div className="footer-credit">
+  <p>© {new Date().getFullYear()} WaveTech. All rights reserved.</p>
+  <p>
+    Coded by{" "}
+    <a href="https://www.instagram.com/wavecode.dz/" target="_blank" rel="noopener noreferrer">
+      WaveCode
+    </a>
+  </p>
+</div>
       </footer>
       {waDigits && (
         <a className="wa-float" href={`https://wa.me/${waDigits}`} target="_blank">WhatsApp</a>
